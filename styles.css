@@ -2194,6 +2194,11 @@ body .page {
 
 .leaderboard__date {
   color: var(--muted);
+  white-space: nowrap;
+}
+
+td.leaderboard__date {
+  cursor: help;   /* the tooltip shows the time in UTC */
 }
 
 /* "Pts/ms" explains itself on hover; no dotted underline in the header row. */

@@ -395,8 +395,24 @@ window.addEventListener('load', () => {
   // that list has loaded (or if it never does).
   const carName = (car) => carNames.get(car) || formatCar(car);
 
+  // The API's times are UTC. One without a zone ("...T21:05:00") is read as UTC too, not as
+  // the viewer's local time.
+  const parseUtc = (timestamp) =>
+    new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(timestamp) ? timestamp : `${timestamp}Z`);
+
   const formatDate = (timestamp) =>
-    new Date(timestamp).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    parseUtc(timestamp).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+
+  // When the run was set, to the minute, in the viewer's own time zone and clock style:
+  // "Nov 28, 2026, 2:05 PM" or "28 Nov 2026, 14:05".
+  const formatDateTime = (timestamp) =>
+    parseUtc(timestamp).toLocaleString(undefined, {
+      year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+    });
+
+  // The same moment in UTC for the cell's tooltip: "2026-11-28 21:05 UTC".
+  const formatUtcMinute = (timestamp) =>
+    `${parseUtc(timestamp).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
   const setLeaderboardMessage = (text) => {
     leaderboardMessage.textContent = text;
@@ -420,7 +436,13 @@ window.addEventListener('load', () => {
       { className: 'num leaderboard__col-score', value: (e) => formatScore(e.score) },
       { className: 'num leaderboard__col-time', value: (e) => formatTime(e.total_time_seconds) },
       { className: 'num leaderboard__col-overall', value: (e) => formatPointsPerMs(e.points_per_ms) },
-      { className: 'leaderboard__date', value: (e) => formatDate(e.timestamp_utc) },
+      // The run this board ranks the player by, so it changes with Score / Time / Overall: the
+      // same date and time on two boards means one run set both.
+      {
+        className: 'leaderboard__date',
+        value: (e) => formatDateTime(e.timestamp_utc),
+        title: (e) => formatUtcMinute(e.timestamp_utc),
+      },
     ];
 
     // textContent only: names come from players and must never be treated as HTML.
@@ -431,6 +453,7 @@ window.addEventListener('load', () => {
         const cell = document.createElement('td');
         cell.className = column.className;
         cell.textContent = column.value(entry);
+        if (column.title) cell.title = column.title(entry);
         row.append(cell);
       });
       return row;
