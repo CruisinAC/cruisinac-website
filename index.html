@@ -543,7 +543,7 @@
           </li>
 
           <li class="guide__step">
-            <h3 class="guide__title">Voice</h3>
+            <h3 class="guide__title">Voice-over</h3>
             <dl class="guide__table">
               <dt>Voice on / off</dt><dd><kbd>M</kbd></dd>
               <dt>Voice volume up / down</dt><dd class="guide__value--none">No default key</dd>
@@ -563,6 +563,28 @@
               <li><kbd>F10</kbd> keeps opening the DASH whatever you assign, in case you lose track of a button</li>
               <li>Your buttons are saved with Assetto Corsa's own controls, so they work on every level</li>
               <li>The keys do nothing while you are typing in chat</li>
+            </ul>
+          </li>
+
+          <!-- Voice chat is CSP's own Mumble app (extension/internal/lua-apps/Mumble), switched on by each level's
+               [MUMBLE_INTEGRATION]: adaptive PTT, POSITIONAL_MAX_DISTANCE = 50. Its default input mode is
+               Push-to-Talk with no key bound. -->
+          <li class="guide__step">
+            <h3 class="guide__title">Voice chat</h3>
+            <dl class="guide__table">
+              <dt>Talk to everyone on the level (hold)</dt><dd class="guide__value--none">Push-to-Talk: set your own button</dd>
+            </dl>
+            <ol class="guide__notes guide__notes--steps">
+              <li>Open the <em>Voice Chat</em> app from Assetto Corsa's app bar on the right edge of the screen</li>
+              <li>Open its settings and give Push-to-Talk a key or a button on your wheel (it is also under Settings &gt; Controls &gt; Patch in Assetto Corsa)</li>
+              <li>Hold Push-to-Talk and talk</li>
+            </ol>
+            <ul class="guide__notes">
+              <li>Holding Push-to-Talk reaches everyone on the level, over the radio</li>
+              <li>Prefer hands-free? Pick <em>Voice detection</em> as the input mode in the app's settings: then only drivers within 50 m of you hear you, and Push-to-Talk still reaches everyone</li>
+              <li>Each level has its own channel and you join it automatically. Nothing to install, no account</li>
+              <li>Mute a driver or change the volume in the Voice Chat app</li>
+              <li>Push-to-Talk is set in the Voice Chat app, not on the DASH</li>
             </ul>
           </li>
         </ol>
