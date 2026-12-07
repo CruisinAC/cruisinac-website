@@ -1427,6 +1427,8 @@ window.addEventListener('load', () => {
     // Views only show once the landing screen and intro are over: from here on the
     // sign-in button is available (it is hidden on the landing screen and during the intro).
     if (accountButton) accountButton.hidden = false;
+    const socialLinks = document.getElementById('socialLinks');
+    if (socialLinks) socialLinks.hidden = false;
     const previousView = currentView;
     currentView = target;
     clearSelection();

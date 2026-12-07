@@ -1267,6 +1267,60 @@ dd {
   text-align: center;
 }
 
+/* Social links: bottom-right corner, the same round buttons as top right, in a row */
+.social-links {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+}
+
+.social-links[hidden] {
+  display: none;
+}
+
+.social-link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 20, 38, 0.6);
+  color: rgba(243, 245, 255, 0.92);
+  backdrop-filter: blur(8px);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.social-link svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(20, 26, 48, 0.72);
+  border-color: rgba(68, 210, 255, 0.4);
+  outline: none;
+}
+
+.social-link--discord:hover,
+.social-link--discord:focus-visible {
+  color: #8c96ff; /* Discord's blurple, lightened for the dark background */
+}
+
+/* A narrow window with a keyboard: lift the row above the key hints along the bottom */
+@media (hover: hover) and (max-width: 900px) {
+  .social-links {
+    bottom: 64px;
+  }
+}
+
 /* Room above the page panels for the corner buttons */
 body .page {
   padding-top: 76px;
